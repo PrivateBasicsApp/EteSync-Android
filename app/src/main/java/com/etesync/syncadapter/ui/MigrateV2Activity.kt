@@ -677,6 +677,7 @@ class MigrateCollectionsDoFragment : DialogFragment() {
 
     private fun migrate() {
         val data = (requireContext().applicationContext as App).data
+        val classLoader = requireContext().classLoader
         lifecycleScope.launch {
             try {
                 val malformed = withContext(Dispatchers.IO) {
@@ -713,6 +714,10 @@ class MigrateCollectionsDoFragment : DialogFragment() {
                     val toPush = LinkedList<Item>()
                     for (entry in entries) {
                         itemDone++
+
+                        // ical4android requires the context class loader, and we may have been resumed on a
+                        // different thread after switching to the main thread for progress updates
+                        Thread.currentThread().contextClassLoader = classLoader
 
                         val inputReader = StringReader(entry.content.content)
                         val uid: String?

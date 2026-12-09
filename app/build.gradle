@@ -20,8 +20,8 @@ android {
         minSdkVersion 21
         targetSdkVersion 36
 
-        versionCode 20700
-        versionName "2.7.0"
+        versionCode 20800
+        versionName "2.8.0"
 
         buildConfigField "boolean", "customCerts", "true"
     }
@@ -125,17 +125,14 @@ android {
 
 dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
-    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:1.1.5'
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
 
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
 
     implementation "com.etesync:journalmanager:1.1.1"
-    def etebaseVersion = '2.3.2'
+    def etebaseVersion = '2.4.0'
     implementation "com.etebase:client:$etebaseVersion"
-    // conscrypt is pulled transitively by etebase at 2.5.0, whose native lib is not
-    // 16 KB-page aligned; force 2.5.3 whose prebuilt .so ships 16 KB-aligned LOAD segments.
-    implementation 'org.conscrypt:conscrypt-android:2.5.3'
 
     // ACRA kept at 5.7.0 in Phase 1: newer 5.x is built with Kotlin >= 1.9 and its
     // metadata would be rejected by the Kotlin 1.8.21 compiler. Bump in Phase 2 with Kotlin.

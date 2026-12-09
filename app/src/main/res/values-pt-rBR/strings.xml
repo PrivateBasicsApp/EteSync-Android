@@ -150,7 +150,7 @@
     <string name="navigation_drawer_subtitle">Adaptador de sincronização segura</string>
     <string name="journal_item_address">Endereço</string>
     <string name="journal_item_birthday">Data de nascimento</string>
-    <string name="change_journal_title">Alterar diário</string>
+    <string name="change_journal_title">Diário de alterações</string>
     <string name="notification_channel_sync_status_desc">Mensagens informacionais do estado, como o resumo das alterações da sincronização</string>
     <string name="journal_item_tab_revisions">Revisões</string>
     <string name="settings_encryption_password_summary">Altere sua senha de criptografia</string>
@@ -363,4 +363,7 @@
     <string name="invitations_title">Convites</string>
     <string name="login_encryption_check_password">* Certifique-se que lembra da sua senha, pois não pode ser recuperada!</string>
     <string name="startup_development_version">Lançamento de prévia do EteSync</string>
+    <string name="sync_items_skipped">Alguns itens em \"%s\" não puderam ser sincronizados</string>
+    <string name="sync_items_skipped_message">%d item(ns) foram ignorados porque são inválidos ou não puderam ser salvos neste dispositivo.</string>
+    <string name="import_address_book_not_synced">O catálogo de endereços ainda não foi sincronizado com este dispositivo. Uma sincronização foi iniciada, tente novamente quando ela terminar.</string>
 </resources>
